@@ -100,7 +100,14 @@ extract() {
     else
         echo "'$1' is not a valid file"
     fi
+
+# Search full ZSH history (case-insensitive) and display match count
+hg() {
+    history 1 | grep -i --color=auto "$@"
+    echo
+    echo "Matches: $(history 1 | grep -i -c "$*")"
 }
+
 # END KALI ALIASES
 EOF
 
