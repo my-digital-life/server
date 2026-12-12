@@ -38,7 +38,7 @@ alias search='apt search'
 # Networking
 alias ports='ss -tulpen'
 alias myip='curl -s ifconfig.me'
-alias localip='ip addr show'
+alias localip='ip -br a'
 alias ping='ping -c 3'
 alias ii='ip -br a'
 alias ipa='ip -br a'
@@ -86,20 +86,21 @@ extract() {
     if [ -f "$1" ]; then
         case "$1" in
             *.tar.bz2) tar xjf "$1" ;;
-            *.tar.gz) tar xzf "$1" ;;
-            *.bz2) bunzip2 "$1" ;;
-            *.rar) unrar x "$1" ;;
-            *.gz) gunzip "$1" ;;
-            *.tar) tar xf "$1" ;;
-            *.tbz2) tar xjf "$1" ;;
-            *.tgz) tar xzf "$1" ;;
-            *.zip) unzip "$1" ;;
-            *.7z) 7z x "$1" ;;
-            *) echo "Cannot extract '$1'" ;;
+            *.tar.gz)  tar xzf "$1" ;;
+            *.bz2)     bunzip2 "$1" ;;
+            *.rar)     unrar x "$1" ;;
+            *.gz)      gunzip "$1" ;;
+            *.tar)     tar xf "$1" ;;
+            *.tbz2)    tar xjf "$1" ;;
+            *.tgz)     tar xzf "$1" ;;
+            *.zip)     unzip "$1" ;;
+            *.7z)      7z x "$1" ;;
+            *)         echo "Cannot extract '$1'" ;;
         esac
     else
         echo "'$1' is not a valid file"
     fi
+}
 
 # Search full ZSH history (case-insensitive) and display match count
 hg() {
@@ -109,6 +110,7 @@ hg() {
 }
 
 # END KALI ALIASES
+
 EOF
 
 echo
@@ -116,7 +118,15 @@ echo "=========================================="
 echo "ALIASES INSTALLED"
 echo "=========================================="
 echo
-echo "Launching Kali-style ZSH..."
-sleep 2
 
-exec zsh
+echo "Syntax check..."
+zsh -n "$HOME/.zshrc"
+
+if [ $? -eq 0 ]; then
+    echo "✅ Syntax OK"
+    echo "Launching Kali-style ZSH..."
+    sleep 2
+    exec zsh
+else
+    echo "❌ Syntax error detected in ~/.zshrc"
+fi
